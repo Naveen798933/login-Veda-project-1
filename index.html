@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogicVeda — Collaboration editor preview</title>
+  <meta name="description" content="Explore the local editor preview and architecture of LogicVeda's real-time document collaboration platform.">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18243a;font:15px/1.6 system-ui,sans-serif}header{background:#fff;border-bottom:1px solid #dfe4ec}nav{max-width:1180px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:21px;font-weight:800;letter-spacing:-.7px}.brand span{color:#4167db}a{color:#3458cf;text-decoration:none}a:hover{text-decoration:underline}main{max-width:1180px;margin:auto;padding:36px 24px}h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-1.3px;margin:15px 0}h2{line-height:1.3;margin:0 0 12px;font-size:19px}.intro p{max-width:780px;color:#516078;margin:12px 0}.notice{background:#e9eefc;border:1px solid #c5d1f6;padding:14px 18px;border-radius:12px;color:#273f8b;margin:22px 0}.workspace{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,3fr);background:#fff;border:1px solid #dfe4ec;border-radius:17px;overflow:hidden;box-shadow:0 16px 42px #233b7110}.sidebar{padding:20px;background:#f8f9fc;border-right:1px solid #dfe4ec}.muted{font-size:13px;color:#5d6b80}.file{display:block;width:100%;text-align:left;padding:12px;border:1px solid transparent;border-radius:10px;background:#e6ebf7;color:#193a91;font-weight:700}.editor{padding:24px;min-width:0}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tool{border:1px solid #d3dbea;background:#fff;border-radius:8px;color:#243a62;padding:8px 12px;cursor:pointer;font:inherit;font-weight:600}.tool:hover,.tool:focus-visible{background:#edf2ff;outline:2px solid #6483e9}.doc-title{display:block;width:100%;font-size:24px;font-weight:800;border:0;border-bottom:1px solid #e1e5ee;padding:10px 0;margin-bottom:16px;color:#18243a}.doc-title:focus{outline:2px solid #6483e9}.doc-body{width:100%;min-height:260px;resize:vertical;border:1px solid #e0e6f0;border-radius:10px;padding:17px;font:16px/1.8 system-ui,sans-serif;color:#233653}.status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 0;color:#66758b;font-size:13px}.architecture{margin-top:27px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.architecture article{padding:20px;background:#fff;border:1px solid #dfe4ec;border-radius:13px}.architecture p{color:#516078;margin:6px 0 0}.tag{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;color:#4964ad}.footer{margin-top:25px;font-size:13px;color:#516078}@media(max-width:700px){.workspace,.architecture{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid #dfe4ec}.editor{padding:18px}main{padding:24px 15px}nav{padding:15px}.brand{font-size:18px}}
+  </style>
+</head>
+<body>
+  <header><nav><div class="brand">Logic<span>Veda</span></div><a href="https://github.com/Naveen798933/login-Veda-project-1">View source repository</a></nav></header>
+  <main>
+    <section class="intro">
+      <div class="tag">Document collaboration project</div>
+      <h1>Write together. Build better.</h1>
+      <p>LogicVeda is a full-stack collaboration platform designed around Yjs conflict-free editing, document management, comments, role-based access and live notifications.</p>
+      <div class="notice"><strong>Local editor preview:</strong> this public page runs in your browser only. Live collaboration, accounts, permissions, comments and version history require the deployed backend. No documents are sent to a server.</div>
+    </section>
+    <section class="workspace" aria-label="Local document editor">
+      <aside class="sidebar"><h2>Workspace</h2><p class="muted">One local example document</p><div class="file" id="sideTitle">Sample project brief</div><p class="muted">Edits are temporary and disappear when the page reloads.</p></aside>
+      <div class="editor">
+        <label for="docTitle" class="muted">Document title</label><input class="doc-title" id="docTitle" value="Sample project brief" maxlength="120">
+        <div class="toolbar"><button class="tool" id="copy">Copy text</button><button class="tool" id="download">Download .txt</button><button class="tool" id="reset">Reset example</button></div>
+        <label for="docBody" class="muted">Document content</label>
+        <textarea class="doc-body" id="docBody" spellcheck="true">Project goal
+
+Build a collaborative document workspace that supports structured editing, reliable synchronization and secure access.
+
+Next steps
+- Define document permissions.
+- Review the editing workflow.
+- Test the collaboration service.</textarea>
+        <div class="status"><span id="count">0 words</span><span id="message" role="status" aria-live="polite">Local preview — no server connection</span></div>
+      </div>
+    </section>
+    <section class="architecture" aria-label="Project architecture">
+      <article><div class="tag">Frontend</div><h2>React + Tiptap</h2><p>Rich document editing and dashboard interfaces in the full application.</p></article>
+      <article><div class="tag">Collaboration</div><h2>Yjs + Socket.io</h2><p>Conflict-free data synchronization and presence through the server.</p></article>
+      <article><div class="tag">Backend</div><h2>Node.js + MongoDB</h2><p>Document persistence, authentication, permissions and Redis-backed background jobs.</p></article>
+    </section>
+    <p class="footer">For the actual full-stack implementation and local setup instructions, <a href="https://github.com/Naveen798933/login-Veda-project-1#readme">read the project README.</a></p>
+  </main>
+  <script>
+    const title = document.getElementById('docTitle'), body = document.getElementById('docBody'), count = document.getElementById('count'), message = document.getElementById('message');
+    const original = body.value, originalTitle = title.value;
+    function update(){document.getElementById('sideTitle').textContent=title.value.trim()||'Untitled document';const words=body.value.trim();count.textContent=(words?words.split(/\s+/).length:0)+' words · '+body.value.length+' characters';}
+    title.addEventListener('input',update); body.addEventListener('input',update);
+    document.getElementById('reset').addEventListener('click',()=>{title.value=originalTitle;body.value=original;update();message.textContent='Example restored.';});
+    document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(title.value+'\n\n'+body.value);message.textContent='Text copied.';}catch{message.textContent='Clipboard unavailable. Select and copy the document manually.';}});
+    document.getElementById('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([title.value+'\n\n'+body.value],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='logicveda-preview.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message.textContent='Local text download started.';});
+    update();
+  </script>
+</body>
+</html>

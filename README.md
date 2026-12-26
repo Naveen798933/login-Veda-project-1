@@ -3,6 +3,8 @@
 > **Real-Time Document Collaboration at Enterprise Scale**  
 > A production-ready, multi-user document editing platform with Notion-like capabilities, powered by Yjs CRDT and Socket.io.
 
+**Public preview:** [Local editor demo](https://naveen798933.github.io/login-Veda-project-1/) — browser-only; real-time collaboration requires the backend.
+
 **Version:** 2.0  
 **Status:** ✅ Production Ready  
 **License:** MIT
